@@ -10,9 +10,9 @@ export default function PriceHistoryChart({ listing }: PriceHistoryChartProps) {
     return null
   }
 
-  // Prepare data for chart (most recent first)
+  // Prepare data for chart (oldest to newest, left to right)
   const chartData = [...listing.priceHistory]
-    .reverse()
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
     .map(entry => ({
       date: new Date(entry.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
       price: entry.price,
@@ -34,6 +34,9 @@ export default function PriceHistoryChart({ listing }: PriceHistoryChartProps) {
   const domainMin = Math.max(0, minPrice - actualRange * 0.1)
   const domainMax = maxPrice + actualRange * 0.1
 
+  const totalReduction = listing.originalPrice - listing.currentPrice
+  const reductionPercent = listing.originalPrice > 0 ? (totalReduction / listing.originalPrice) * 100 : 0
+
   return (
     <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 border-2 border-gray-100">
       <div className="flex items-center gap-3 mb-6">
@@ -44,6 +47,7 @@ export default function PriceHistoryChart({ listing }: PriceHistoryChartProps) {
         </div>
         <h3 className="text-2xl md:text-3xl font-bold text-gray-800">Price History</h3>
       </div>
+      
       <ResponsiveContainer width="100%" height={350}>
         <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 60 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -81,27 +85,22 @@ export default function PriceHistoryChart({ listing }: PriceHistoryChartProps) {
           />
         </LineChart>
       </ResponsiveContainer>
+      
+      {/* Price Stats - Big Numbers */}
       {listing.originalPrice !== listing.currentPrice && (
-        <div className="mt-6 p-5 bg-gradient-to-r from-red-50 to-orange-50 rounded-xl border-2 border-red-200">
-          <p className="text-sm font-semibold text-gray-700 mb-2">Price Reduction Summary</p>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-xs text-gray-500 mb-1">Original Price</p>
-              <p className="text-lg font-bold text-gray-800">${listing.originalPrice.toLocaleString()}</p>
-            </div>
-            <div>
-              <p className="text-xs text-gray-500 mb-1">Current Price</p>
-              <p className="text-lg font-bold text-gray-800">${listing.currentPrice.toLocaleString()}</p>
-            </div>
+        <div className="mt-6 grid grid-cols-3 gap-4">
+          <div className="bg-gray-50 p-4 rounded-xl text-center border border-gray-200">
+            <p className="text-xs text-gray-500 mb-1">Original Price</p>
+            <p className="text-2xl font-bold text-gray-800">${(listing.originalPrice / 1000).toFixed(0)}k</p>
           </div>
-          <div className="mt-3 pt-3 border-t border-red-200">
+          <div className="bg-gray-50 p-4 rounded-xl text-center border border-gray-200">
+            <p className="text-xs text-gray-500 mb-1">Current Price</p>
+            <p className="text-2xl font-bold text-gray-800">${(listing.currentPrice / 1000).toFixed(0)}k</p>
+          </div>
+          <div className="bg-red-50 p-4 rounded-xl text-center border-2 border-red-200">
             <p className="text-xs text-gray-500 mb-1">Total Reduction</p>
-            <p className="text-xl font-bold text-red-600">
-              ${(listing.originalPrice - listing.currentPrice).toLocaleString()} 
-              <span className="text-base ml-2">
-                ({(((listing.originalPrice - listing.currentPrice) / listing.originalPrice) * 100).toFixed(1)}%)
-              </span>
-            </p>
+            <p className="text-2xl font-bold text-red-600">-{reductionPercent.toFixed(1)}%</p>
+            <p className="text-xs text-red-600 mt-1">${(totalReduction / 1000).toFixed(0)}k</p>
           </div>
         </div>
       )}

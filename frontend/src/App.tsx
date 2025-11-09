@@ -155,36 +155,25 @@ function App() {
             Back to Home
           </button>
 
-          {/* Listing Summary Card */}
+          {/* Listing Summary Card - Big Stats */}
           <div className="bg-gradient-to-r from-emerald-600 via-green-600 to-teal-600 rounded-2xl shadow-2xl p-8 text-white mb-8">
-            <div className="flex items-start justify-between mb-6">
-              <div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-2">{analysis.listing.address}</h2>
-                <p className="text-emerald-100 text-lg">Property Analysis Report</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center">{analysis.listing.address}</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6 border border-white/30 text-center">
+                <p className="text-xs text-emerald-100 mb-2">Current Price</p>
+                <p className="text-3xl md:text-4xl font-bold">${(analysis.listing.currentPrice / 1000).toFixed(0)}k</p>
               </div>
-              <div className="hidden md:block">
-                <div className="bg-white/20 backdrop-blur-sm rounded-xl p-4">
-                  <p className="text-xs text-emerald-100 mb-1">Analysis Date</p>
-                  <p className="text-lg font-semibold">{new Date().toLocaleDateString()}</p>
-                </div>
+              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6 border border-white/30 text-center">
+                <p className="text-xs text-emerald-100 mb-2">Beds / Baths</p>
+                <p className="text-3xl md:text-4xl font-bold">{analysis.listing.beds} / {analysis.listing.baths}</p>
               </div>
-            </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-5 border border-white/30">
-                <p className="text-sm text-emerald-100 mb-2">Current Price</p>
-                <p className="text-2xl md:text-3xl font-bold">${analysis.listing.currentPrice.toLocaleString()}</p>
+              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6 border border-white/30 text-center">
+                <p className="text-xs text-emerald-100 mb-2">Square Feet</p>
+                <p className="text-3xl md:text-4xl font-bold">{analysis.listing.sqft.toLocaleString()}</p>
               </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-5 border border-white/30">
-                <p className="text-sm text-emerald-100 mb-2">Beds / Baths</p>
-                <p className="text-2xl md:text-3xl font-bold">{analysis.listing.beds} / {analysis.listing.baths}</p>
-              </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-5 border border-white/30">
-                <p className="text-sm text-emerald-100 mb-2">Square Feet</p>
-                <p className="text-2xl md:text-3xl font-bold">{analysis.listing.sqft.toLocaleString()}</p>
-              </div>
-              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-5 border border-white/30">
-                <p className="text-sm text-emerald-100 mb-2">Days on Market</p>
-                <p className="text-2xl md:text-3xl font-bold">{analysis.listing.daysOnMarket}</p>
+              <div className="bg-white/20 backdrop-blur-sm rounded-xl p-6 border border-white/30 text-center">
+                <p className="text-xs text-emerald-100 mb-2">Days on Market</p>
+                <p className="text-3xl md:text-4xl font-bold">{analysis.listing.daysOnMarket}</p>
               </div>
             </div>
           </div>
